@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>West Palm Beach — Summer 2027 · Lucian's Trip Plan</title>
+<meta name="description" content="Lucian Brucker's West Palm Beach summer 2027 trip plan: drive the Camaro from Vienna, VA, save $1,200 by May 2027, work and stay lined up. Self-updating countdowns and savings pace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@800;900&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1E140C;
+    --body2: #463c2e;
+    --muted: #77664d;
+    --rule: rgba(30, 20, 12, .3);
+    --brick: #2E1B96;
+    --brick-deep: #1A0F57;
+    --brick-wash: #E7E2F7;
+    --paper: #FBEAD3;
+    --warm: #F4DFBC;
+    --panel: #FFF7E9;
+    --amber: #F0A030;
+    --gold: #F0A030;
+    --gold-soft: #F5A23C;
+    --gold-dim: rgba(240, 160, 48, .55);
+    --purple: #2E1B96;
+    --purple-deep: #241773;
+    --purple-soft: #3A26A8;
+    --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+    --font-type: "Special Elite", "Courier New", Courier, monospace;
+    --font-cond: "Oswald", "Arial Narrow", Arial, sans-serif;
+  }
+  html { background: var(--paper); scroll-behavior: smooth; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  img, svg, video { max-width: 100%; }
+  a { color: inherit; text-underline-offset: 3px; }
+  a:hover { color: var(--gold); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  ::selection { background: var(--gold); color: var(--ink); }
+  .notice {
+    min-height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 7px 20px;
+    background: var(--brick-wash);
+    color: var(--brick);
+    font-size: 12px; letter-spacing: .02em; text-align: center;
+  }
+  header {
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+    padding: 22px max(6vw, calc((100vw - 1120px) / 2)) 14px;
+    border-bottom: 1px solid var(--rule);
+    text-align: center;
+  }
+  .masthead {
+    margin: 0;
+    font-family: var(--font-display); font-weight: 900;
+    font-size: clamp(38px, 7.5vw, 74px);
+    line-height: 1.02; letter-spacing: -.01em; color: var(--ink);
+    text-transform: uppercase;
+  }
+  .masthead .gold { color: var(--gold); }
+  .brand-sub { color: var(--purple); font-size: 11px; font-weight: 700; letter-spacing: .21em; text-transform: uppercase; }
+  .header-meta { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 22px; color: var(--muted); font-size: 12.5px; }
+  .site-tabs {
+    position: sticky; top: 0; z-index: 5; width: 100%;
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+    padding: 0 max(6vw, calc((100vw - 1120px) / 2));
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .site-tabs a {
+    min-width: 0; min-height: 50px; padding: 10px 6px;
+    display: flex; align-items: center; justify-content: center;
+    border-bottom: 2px solid transparent;
+    color: var(--muted); font-size: 13px; text-decoration: none; text-align: center;
+  }
+  .site-tabs a:hover { color: var(--gold); }
+  .site-tabs a.first { border-bottom-color: var(--purple); color: var(--purple); font-weight: 700; }
+  .rooms-strip {
+    padding: 9px max(6vw, calc((100vw - 1120px) / 2));
+    border-bottom: 1px solid var(--rule);
+    background-image: repeating-linear-gradient(45deg, rgba(30, 20, 12, .05) 0 2px, transparent 2px 8px);
+    color: var(--brick);
+    font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+    text-align: center;
+  }
+  main { width: min(1050px, 88vw); margin: 0 auto; padding-bottom: 30px; }
+  .status-band {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px 28px; align-items: center;
+    margin-top: 22px; padding: 20px 22px;
+    border: 1.5px solid var(--ink);
+    background: var(--purple-deep); color: #FBEAD3;
+    box-shadow: 4px 4px 0 rgba(30, 20, 12, .15);
+  }
+  .status-label { display: block; font-family: var(--font-cond); font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-soft); }
+  .status-pct { display: block; margin-top: 4px; font-family: var(--font-display); font-weight: 800; font-size: 46px; line-height: 1; }
+  .status-pct small { font-size: 15px; font-family: var(--font-cond); font-weight: 600; letter-spacing: .08em; color: var(--gold-soft); display: block; margin-top: 6px; text-transform: uppercase; }
+  .status-step { margin: 0 0 8px; font-family: var(--font-cond); font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-soft); }
+  .status-track { height: 8px; background: rgba(251, 234, 211, .25); }
+  .status-track i { display: block; height: 100%; background: var(--gold); width: 0%; transition: width .6s ease; }
+  .status-copy { margin: 9px 0 0; font-size: 13.5px; line-height: 1.6; color: rgba(251, 234, 211, .92); }
+  .status-days { text-align: right; }
+  .status-days b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 46px; line-height: 1; }
+  .status-days span { display: block; margin-top: 6px; font-family: var(--font-cond); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-soft); }
+  .road-panel, .card {
+    margin-top: 16px; padding: 20px 22px 18px;
+    border: 1.5px solid var(--ink);
+    background: var(--panel);
+    box-shadow: 4px 4px 0 rgba(30, 20, 12, .15);
+  }
+  .road-head { display: flex; align-items: end; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; }
+  .road-tag { margin: 0 0 6px; color: var(--purple); font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+  .road-title { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); line-height: 1.1; letter-spacing: -.015em; }
+  .road-score { text-align: right; }
+  .road-pct { display: block; font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: 1; color: var(--purple); }
+  .road-score span { font-size: 12px; color: var(--muted); }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 26px; margin-top: 16px; }
+  .col h3 { margin: 0 0 10px; font-family: var(--font-cond); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .col ul { list-style: none; margin: 0; padding: 0; }
+  .col li { position: relative; padding: 0 0 10px 24px; font-size: 13.5px; line-height: 1.5; color: var(--body2); }
+  .col li::before { position: absolute; left: 0; top: 0; }
+  .done li::before { content: "✓"; color: var(--gold); font-weight: 700; }
+  .doing li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--purple); top: 6px; animation: pulse 1.8s ease-in-out infinite; }
+  .next li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); top: 5px; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+  .updated { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+  .updated b { color: var(--ink); }
+  .kick { margin: 0 0 6px; color: var(--purple); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+  .card h2 { margin: 0 0 10px; font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 3vw, 29px); line-height: 1.15; }
+  .card p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.65; color: var(--body2); }
+  .card p:last-child { margin-bottom: 0; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+  .stat { border: 1px solid var(--rule); background: var(--paper); padding: 14px 12px; text-align: center; }
+  .stat b { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 3vw, 30px); color: var(--purple-deep); }
+  .stat span { display: block; margin-top: 4px; font-family: var(--font-cond); font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+  th { font-family: var(--font-cond); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 8px 10px; border-bottom: 1.5px solid var(--ink); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--rule); color: var(--body2); vertical-align: top; line-height: 1.5; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.total td { border-bottom: 0; border-top: 1.5px solid var(--ink); font-weight: 700; color: var(--ink); }
+  .ladder { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; margin-top: 6px; }
+  .rung { border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 12px; }
+  .rung:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+  .rung h3 { margin: 0 0 4px; font-size: 15.5px; }
+  .rung h3 .price { color: var(--purple); font-family: var(--font-cond); letter-spacing: .03em; }
+  .rung p { font-size: 13.5px; margin: 0; }
+  .type { font-family: var(--font-type); }
+  .centerpiece { margin-top: 26px; text-align: center; padding: 34px 20px 8px; }
+  .centerpiece .kick { text-align: center; }
+  .centerpiece blockquote { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: clamp(27px, 4.6vw, 44px); line-height: 1.2; }
+  .centerpiece blockquote .gold { color: var(--gold); }
+  .centerpiece p { margin: 14px auto 0; max-width: 620px; font-size: 14px; line-height: 1.65; color: var(--body2); }
+  .timeline { list-style: none; margin: 12px 0 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 8px 20px; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 14px; line-height: 1.55; color: var(--body2); }
+  .timeline li:last-child { border-bottom: 0; }
+  .timeline b { font-family: var(--font-cond); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--purple); padding-top: 2px; }
+  footer { border-top: 1px solid var(--rule); margin-top: 34px; padding: 18px max(6vw, calc((100vw - 1120px) / 2)) 30px; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+  @media (max-width: 760px) {
+    .status-band { grid-template-columns: 1fr; }
+    .status-days { text-align: left; }
+    .cols, .ladder { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .site-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="notice" id="noticeBar">Public plan · Self-updating · Savings phase open · Departure window opens May 2027</div>
+
+<header>
+  <p class="brand-sub">Lucian Brucker · Trip Plan · Locked December 5, 2026</p>
+  <h1 class="masthead">West Palm <span class="gold">Beach</span></h1>
+  <div class="header-meta">
+    <span>Summer 2027</span>
+    <span>Vienna, Virginia → West Palm Beach, Florida</span>
+    <span>By Camaro</span>
+  </div>
+</header>
+
+<nav class="site-tabs" aria-label="Plan sections">
+  <a class="first" href="#command">Command</a>
+  <a href="#road">The Road</a>
+  <a href="#vision">Vision</a>
+  <a href="#drive">The Drive</a>
+  <a href="#money">Money</a>
+  <a href="#work">Work</a>
+  <a href="#stay">Stay</a>
+</nav>
+
+<div class="rooms-strip">One driver · One Camaro · One summer · $1,200</div>
+
+<main>
+  <!-- COMMAND -->
+  <section class="status-band" id="command">
+    <div>
+      <span class="status-label">You are here</span>
+      <span class="status-pct"><span id="windowPct">0%</span><small id="windowPctLabel">of the saving window gone</small></span>
+    </div>
+    <div>
+      <p class="status-step" id="phaseStep">Phase 1 of 4 · Save the $1,200</p>
+      <div class="status-track"><i id="windowBar"></i></div>
+      <p class="status-copy" id="phaseCopy">The plan is locked: summer 2027, after the Spring 2027 semester, driving down. From today, holding the May 1 deadline takes about <b id="paceNow">$57 a week</b>. Jobs and room rates get re-checked live on April 1, 2027 — nothing is booked or applied for before that, and nothing without Lucian's go.</p>
+    </div>
+    <div class="status-days">
+      <b id="daysOut">—</b>
+      <span id="daysOutLabel">days to departure<br>May 15, 2027</span>
+    </div>
+  </section>
+
+  <!-- THE ROAD SO FAR -->
+  <section class="road-panel" id="road">
+    <div class="road-head">
+      <div>
+        <p class="road-tag">Progress tracker · The whole journey</p>
+        <h2 class="road-title">The Road So Far</h2>
+      </div>
+      <div class="road-score">
+        <span class="road-pct" id="roadPct">36%</span>
+        <span id="roadCount">4 of 11 journey milestones done</span>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="col done">
+        <h3>Done · 4</h3>
+        <ul>
+          <li>Job + stay research pack built — day-pay work, concierge security, and leeway lodging all priced</li>
+          <li>Date set — summer 2027, after the Spring 2027 semester ends</li>
+          <li>Route chosen — drive the Camaro, not fly (Dec 5, 2026)</li>
+          <li>Budget locked — $1,200 saved by May 2027 (Dec 5, 2026)</li>
+        </ul>
+      </div>
+      <div class="col doing">
+        <h3>In progress · 1</h3>
+        <ul>
+          <li>Saving the $1,200 — <span id="saveWeeks">21 weeks</span> left to the May 1 deadline, about <span id="savePace">$57/week</span> from today</li>
+        </ul>
+      </div>
+      <div class="col next">
+        <h3>Up next · 6</h3>
+        <ul>
+          <li>April 1, 2027 re-check — summer job postings + room rates refreshed live</li>
+          <li>PadSplit membership application — April / early May, with Lucian's go</li>
+          <li>Camaro pre-trip check — oil, tires, coolant, before 1,050 miles of summer heat</li>
+          <li>Drive day — Vienna → West Palm Beach</li>
+          <li>Day 1 in Florida — Labor Finders registration, 4414 Forest Hill Blvd</li>
+          <li>First paid shift within 48 hours of arrival</li>
+        </ul>
+      </div>
+    </div>
+    <p class="updated"><b>Plan locked — December 5, 2026.</b> The three open questions from November are answered: summer 2027, drive, $1,200. Everything on this page that depends on today's date — the countdown, the weeks left, the pace — recalculates every time the page opens. Prices marked “Dec 2026 baseline” are the researched starting point, not a promise; they are re-verified in April 2027.</p>
+  </section>
+
+  <!-- VISION -->
+  <section class="card" id="vision">
+    <p class="kick">The Vision</p>
+    <h2>South Florida, on purpose.</h2>
+    <p>Lucian said it plainly in November 2026: he is starting to fall in love with South Florida — the weather, the music, the people, the nightlife, the daytime, the beach. Of the Florida Keys, West Palm Beach, and Charleston, West Palm is his pick: the only one of the three he asked to be set up in, with real work in his two lanes — music and cars — and a cost of landing a working person can actually carry.</p>
+    <p>This is not a vacation plan. It is a working summer: arrive with a cushion, start earning inside 48 hours, live somewhere that gives leeway on rent, and let the place prove itself.</p>
+  </section>
+
+  <!-- THE DRIVE -->
+  <section class="card" id="drive">
+    <p class="kick">The Drive</p>
+    <h2>Vienna → West Palm Beach, in the Camaro.</h2>
+    <div class="stats">
+      <div class="stat"><b>1,050</b><span>miles, one way</span></div>
+      <div class="stat"><b>15–16</b><span>hours of driving</span></div>
+      <div class="stat"><b>~62</b><span>gallons at 17 MPG</span></div>
+      <div class="stat"><b>$185–222</b><span>gas, one way</span></div>
+    </div>
+    <p style="margin-top:14px;">Straight through is one very long day; splitting it adds roughly $70 for a motel night, which the buffer covers. The car is titled and registered in his dad Brandon's name — registration and insurance ride along, no transfer needed for a summer stay. Pre-trip check before departure: oil, tires, coolant.</p>
+  </section>
+
+  <!-- MONEY -->
+  <section class="card" id="money">
+    <p class="kick">Money Snapshot</p>
+    <h2>The $1,200, allocated.</h2>
+    <table>
+      <tr><th>Piece</th><th>What it covers</th><th class="n">Amount</th></tr>
+      <tr><td>Drive down</td><td>Gas (~62 gal), tolls, food — straight through</td><td class="n">~$260</td></tr>
+      <tr><td>Stay, week 1</td><td>PadSplit $268 + $105 move-in — or InTown Suites at $519 with no approval needed</td><td class="n">$373–519</td></tr>
+      <tr><td>Week 1 living</td><td>Groceries + local gas while the first paychecks line up</td><td class="n">~$175</td></tr>
+      <tr><td>Buffer</td><td>The leeway itself — a motel night on the drive, a slow first week, surprises</td><td class="n">$245–390</td></tr>
+      <tr class="total"><td colspan="2">Savings target — locked Dec 5, 2026, due May 1, 2027</td><td class="n">$1,200</td></tr>
+    </table>
+    <p style="margin-top:12px;">Pace check, live: from today there are <b id="moneyWeeks">— weeks</b> to May 1, 2027, so starting from zero today takes <b id="moneyPace">—</b> a week. The original locked pace, from December 5, 2026, was $57 a week.</p>
+  </section>
+
+  <!-- WORK -->
+  <section class="card" id="work">
+    <p class="kick">Work · Arrival Ladder</p>
+    <h2>Earning inside 48 hours.</h2>
+    <div class="ladder">
+      <div>
+        <div class="rung">
+          <h3>Labor Finders — West Palm Beach <span class="price">$15–18/hr · daily pay</span></h3>
+          <p>Founded in West Palm Beach; branch at 4414 Forest Hill Blvd, open 6 AM–6 PM. Day-1 registration, tickets from the next morning. Ask for light, cleaning, event, or sorter tickets first — the arm is still in PT rehab. Rates slipped from $18 (Nov 2026) to $15–16 (Dec 2026 postings); April re-check settles the summer rate.</p>
+        </div>
+        <div class="rung">
+          <h3>PeopleReady — West Palm Beach <span class="price">next-day pay</span></h3>
+          <p>Listings have run “start as soon as tomorrow, no resume or interview required.” The second door to knock on the same morning.</p>
+        </div>
+      </div>
+      <div>
+        <div class="rung">
+          <h3>GardaWorld Concierge Security <span class="price">$18.50/hr · DailyPay</span></h3>
+          <p>The best resume fit — IronWatch unarmed officer, concierge lane — but Florida does not transfer a Virginia DCJS card. It needs the FL Class D: a 40-hour course and roughly $200–300 all-in, workable after filing while the background check runs. April decides whether a summer is long enough to be worth it.</p>
+        </div>
+        <div class="rung">
+          <h3>Uber Eats — Florida <span class="price">instant cash-out</span></h3>
+          <p>The account already exists and already earns in Virginia. It works in Florida from day one — the bridge while the first tickets and paychecks line up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAY -->
+  <section class="card" id="stay">
+    <p class="kick">Stay · Leeway Ladder</p>
+    <h2>Somewhere that gives leeway.</h2>
+    <div class="ladder">
+      <div>
+        <div class="rung">
+          <h3>PadSplit — West Palm Beach <span class="price">from $268/wk + $105 move-in</span></h3>
+          <p>The cheapest stable landing: a private furnished room, one weekly bill covering utilities, Wi-Fi, and laundry, no minimum credit score, no big deposit, and you pick your pay day. Eight rooms listed near West Palm Beach at the Dec 2026 baseline. It needs a membership application ahead of time — April / early May, not arrival day.</p>
+        </div>
+        <div class="rung">
+          <h3>InTown Suites — Military Trail <span class="price">$519/wk</span></h3>
+          <p>5801 N Military Trail. No lease, no credit check, everything in one weekly payment, kitchen in the room, cash accepted at the desk — and Traditional suites carry no deposit. The no-approval fallback if PadSplit timing misses.</p>
+        </div>
+      </div>
+      <div>
+        <div class="rung">
+          <h3>First nights, pay-at-stay <span class="price">~$61–95/night</span></h3>
+          <p>Red Roof Inn PLUS+ West Palm Beach (~$79–95) or Motel 6 Lantana (~$61–76) for the first two or three nights if neither weekly option is ready on arrival day. Booked only when the drive is actually happening.</p>
+        </div>
+        <div class="rung">
+          <h3>The honest flag</h3>
+          <p>Summer is off-season in Palm Beach: rooms get cheaper and easier, tipped hospitality work gets thinner. That is why this plan leans on day labor and security — the year-round lanes — and why every price on this page is re-checked on April 1, 2027 before a dollar moves.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="card" id="timeline">
+    <p class="kick">Timeline</p>
+    <h2>From locked to landed.</h2>
+    <ul class="timeline">
+      <li><b>Dec 2026 – Apr 2027</b><span>Save. $57 a week on the original pace. No bookings, no applications — nothing to book yet.</span></li>
+      <li><b>April 1, 2027</b><span>The re-check: summer job postings, PadSplit rooms, and InTown rates verified live, and this plan repriced from real numbers.</span></li>
+      <li><b>Apr – early May 2027</b><span>PadSplit membership application (with Lucian's specific go) and the Camaro's pre-trip check.</span></li>
+      <li><b>Mid-May 2027</b><span>Finals end. Drive day — Vienna to West Palm Beach, ~1,050 miles.</span></li>
+      <li><b>Arrival + 48 hrs</b><span>Checked in, registered at Labor Finders, first paid shift done. Finish line: $1,200 saved, a week of stay secured, earning inside two days.</span></li>
+    </ul>
+  </section>
+
+  <div class="centerpiece">
+    <p class="kick">The Whole Plan In One Line</p>
+    <blockquote>Vienna to West Palm Beach —<br>one summer, one Camaro, <span class="gold">$1,200.</span></blockquote>
+    <p>Researched November 2026. Decided December 5, 2026. Saved for all spring. Driven in May 2027.</p>
+  </div>
+</main>
+
+<footer>
+  West Palm Beach — Summer 2027 · A trip plan by Lucian Brucker · Locked December 5, 2026<br>
+  Prices are December 2026 research baselines unless a section says otherwise · Countdowns and pace math on this page update themselves from the date you open it · Plan repriced live on April 1, 2027
+</footer>
+
+<script>
+(function () {
+  var DAY = 86400000;
+  var now = new Date();
+  var start = new Date(2026, 11, 5);        // plan locked, Dec 5 2026
+  var saveDeadline = new Date(2027, 4, 1);  // May 1 2027
+  var depart = new Date(2027, 4, 15);       // May 15 2027
+  var recheck = new Date(2027, 3, 1);       // Apr 1 2027
+
+  function daysBetween(a, b) { return Math.round((b - a) / DAY); }
+
+  // Saving-window progress
+  var totalWindow = daysBetween(start, saveDeadline);
+  var gone = Math.max(0, Math.min(totalWindow, daysBetween(start, now)));
+  var pct = Math.round((gone / totalWindow) * 100);
+  document.getElementById('windowPct').textContent = pct + '%';
+  document.getElementById('windowBar').style.width = pct + '%';
+
+  // Countdown to departure
+  var dOut = daysBetween(new Date(now.getFullYear(), now.getMonth(), now.getDate()), depart);
+  var daysEl = document.getElementById('daysOut');
+  var daysLabel = document.getElementById('daysOutLabel');
+  if (dOut > 0) { daysEl.textContent = dOut; }
+  else if (dOut === 0) { daysEl.textContent = '0'; daysLabel.innerHTML = 'departure day<br>May 15, 2027'; }
+  else { daysEl.textContent = Math.abs(dOut); daysLabel.innerHTML = 'days since the<br>departure target'; }
+
+  // Live pace from today
+  var daysLeft = Math.max(0, daysBetween(now, saveDeadline));
+  var weeksLeft = Math.max(1, Math.ceil(daysLeft / 7));
+  var pace = Math.ceil(1200 / weeksLeft);
+  document.getElementById('paceNow').textContent = '$' + pace + ' a week';
+  document.getElementById('saveWeeks').textContent = weeksLeft + (weeksLeft === 1 ? ' week' : ' weeks');
+  document.getElementById('savePace').textContent = '$' + pace + '/week';
+  document.getElementById('moneyWeeks').textContent = weeksLeft + (weeksLeft === 1 ? ' week' : ' weeks');
+  document.getElementById('moneyPace').textContent = '$' + pace;
+
+  // Phase + notice
+  var step = document.getElementById('phaseStep');
+  var notice = document.getElementById('noticeBar');
+  if (now >= depart) {
+    step.textContent = 'Phase 4 of 4 · The summer itself';
+    notice.textContent = 'Public plan · Self-updating · Departure window open · Summer 2027';
+    document.getElementById('windowPctLabel').textContent = 'of the saving window gone';
+  } else if (now >= recheck) {
+    step.textContent = 'Phase 3 of 4 · Re-check done — prep the drive';
+    notice.textContent = 'Public plan · Self-updating · Re-check phase · PadSplit + Camaro prep';
+  } else if (now >= start) {
+    step.textContent = 'Phase 1 of 4 · Save the $1,200';
+  }
+})();
+</script>
+</body>
+</html>
